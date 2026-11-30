@@ -9,11 +9,11 @@ const CONTACT_INFO = {
   email: "hacinasawadogo@gmail.com",
   location: "Ouagadougou, Burkina Faso",
   socials: {
-    facebook: "https://facebook.com",
-    instagram: "https://instagram.com",
-    linkedin: "https://linkedin.com",
-    tiktok: "https://tiktok.com",
-    youtube: "https://youtube.com"
+    facebook: "https://www.facebook.com/share/1JNKNcD5sC/",
+    tiktok: "https://www.tiktok.com/@hacina.sawadogo?_r=1&_t=ZN-9BqGsEAd47i",
+    youtube: "https://youtube.com/@hacinasawadogo?si=OQ3bxCC0VNNcuQCx",
+    linkedin: "https://www.linkedin.com/in/hacina-sawadogo-908692338?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+    instagram: "https://www.instagram.com/hacinadjamilatousawadogo?avpt=Y3RwcXN1NjJwajh2"
   }
 };
 
