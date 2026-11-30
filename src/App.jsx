@@ -28,7 +28,7 @@ import {
 } from "lucide-react";
 
 // ==========================================
-// CONFIGURATION : PLATEFORMES & ACTIVITÉS NUMÉRIQUES
+// CONFIGURATION : MES ENTREPRISES & PLATEFORMES
 // ==========================================
 const SOCIAL_PLATFORMS = [
   {
@@ -643,7 +643,7 @@ function App() {
                 </div>
 
                 <div className="hero-ventures-group">
-                  <span className="hero-ventures-label">Mes activités :</span>
+                  <span className="hero-ventures-label">Mes entreprises :</span>
                   <div className="hero-ventures-list">
                     <a
                       href="https://hacinamarket.netlify.app"
@@ -1494,14 +1494,14 @@ function App() {
                 </em>
               </h2>
               <p>
-                Remplissez simplement ce court formulaire pour échanger sur WhatsApp, ou découvrez mes activités et plateformes ci-dessous.
+                Remplissez simplement ce court formulaire pour échanger sur WhatsApp, ou découvrez mes entreprises et plateformes ci-dessous.
               </p>
             </div>
 
-            {/* Mes Activités & Entreprises Numériques */}
+            {/* Mes Entreprises Numériques */}
             <div className="contact-ventures-section">
               <div className="ventures-heading">
-                <span className="ventures-kicker">✦ MES ACTIVITÉS & ENTREPRISES NUMÉRIQUES</span>
+                <span className="ventures-kicker">✦ MES ENTREPRISES</span>
                 <h3 className="ventures-title">Découvrez mes plateformes officielles</h3>
               </div>
 
@@ -1624,7 +1624,7 @@ function App() {
 
           {/* Footer Digital Ventures */}
           <div className="footer-ventures-strip">
-            <span className="footer-section-subtitle">Mes activités & plateformes :</span>
+            <span className="footer-section-subtitle">Mes entreprises :</span>
             <div className="footer-ventures-badges">
               <a
                 href="https://hacinamarket.netlify.app"
