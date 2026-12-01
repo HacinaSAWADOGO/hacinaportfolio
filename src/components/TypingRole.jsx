@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 
 const ROLES = [
   "Formatrice en IA",
-  "Ingénieure en informatique",
+  "Ingénieure des travaux en Réseaux et Systèmes Informatiques",
   "Créatrice de vidéos IA",
   "Développeuse web",
 ];

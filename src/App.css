@@ -10,6 +10,7 @@
   --pink-soft: #ffe1ed;
   --pink-pale: #fff1f7;
   --pink-glow: rgba(245, 43, 138, 0.35);
+  --pink-gradient: linear-gradient(135deg, var(--pink), var(--pink-bright));
 
   --white: #ffffff;
   --text: #2b1220;
@@ -462,11 +463,12 @@ video {
   top: 18px;
   left: 50%;
   transform: translateX(-50%);
-  width: min(1180px, calc(100% - 36px));
+  width: min(1280px, calc(100% - 32px));
 
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 14px;
 
   padding: 10px 16px 10px 20px;
 
@@ -519,7 +521,7 @@ video {
 
 .nav-links {
   display: flex;
-  gap: 24px;
+  gap: 18px;
   align-items: center;
 }
 
@@ -530,6 +532,7 @@ video {
   font-weight: 500;
   text-decoration: none;
   padding: 6px 4px;
+  white-space: nowrap;
   transition: color 0.25s ease;
 }
 
@@ -557,14 +560,45 @@ video {
   transform: translateX(-50%) scaleX(1);
 }
 
+.mobile-recrutement-btn,
 .mobile-contact-btn {
   display: none;
+}
+
+.nav-cta-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.nav-recrutement {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--pink-pale);
+  color: var(--pink);
+  border: 1.5px solid rgba(245, 43, 138, 0.35);
+  padding: 9px 15px;
+  border-radius: var(--radius-pill);
+  font-size: 12.5px;
+  font-weight: 700;
+  box-shadow: 0 4px 16px rgba(245, 43, 138, 0.12);
+  transition: all 0.3s var(--ease-spring);
+  white-space: nowrap;
+}
+
+.nav-recrutement:hover {
+  background: white;
+  border-color: var(--pink);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(245, 43, 138, 0.22);
 }
 
 .nav-contact {
   background: linear-gradient(135deg, var(--pink), var(--pink-bright));
   color: white;
-  padding: 11px 22px;
+  padding: 10px 20px;
   border-radius: var(--radius-pill);
   font-size: 13px;
   font-weight: 700;
@@ -576,6 +610,14 @@ video {
 .nav-contact:hover {
   transform: translateY(-2px) scale(1.03);
   box-shadow: 0 14px 32px rgba(245, 43, 138, 0.45);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2.5px solid var(--pink);
+  outline-offset: 2px;
 }
 
 /* =========================================================
@@ -645,7 +687,7 @@ video {
   grid-template-columns: 1.05fr 1.15fr 0.95fr;
   align-items: center;
   gap: 28px;
-  padding: 140px 6% 75px;
+  padding: 112px 6% 65px;
   background:
     radial-gradient(
       circle at 50% 46%,
@@ -760,9 +802,9 @@ video {
 }
 
 .hero-main-title {
-  font-size: clamp(50px, 5.5vw, 82px);
-  line-height: 0.95;
-  letter-spacing: -3px;
+  font-size: clamp(44px, 4.6vw, 68px);
+  line-height: 0.98;
+  letter-spacing: -2.2px;
   color: var(--text-dark);
   font-weight: 800;
 }
@@ -819,10 +861,10 @@ video {
 
 /* Dynamic Typing Role */
 .hero-dynamic-subtitle {
-  margin: 8px 0 16px;
-  font-size: clamp(20px, 2.1vw, 28px);
+  margin: 6px 0 12px;
+  font-size: clamp(17px, 1.65vw, 22px);
   font-weight: 700;
-  min-height: 38px;
+  min-height: 32px;
   display: flex;
   align-items: center;
   animation: textFloat 6s ease-in-out infinite;
@@ -858,9 +900,9 @@ video {
 
 .hero-description {
   color: var(--muted);
-  line-height: 1.8;
-  font-size: 15px;
-  margin-bottom: 28px;
+  line-height: 1.7;
+  font-size: 14.5px;
+  margin-bottom: 20px;
 }
 
 .hero-description strong {
@@ -3263,6 +3305,370 @@ video {
 }
 
 /* =========================================================
+   RÉSEAUX & SYSTÈMES SECTION
+   ========================================================= */
+.network-section {
+  background: #ffffff;
+}
+
+.network-diploma-banner {
+  max-width: 1200px;
+  margin: 0 auto 32px;
+  padding: 24px 28px;
+  background: linear-gradient(135deg, rgba(255, 241, 247, 0.92), rgba(255, 255, 255, 0.96));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.network-diploma-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--pink-gradient);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 10px 25px rgba(245, 43, 138, 0.28);
+}
+
+.network-diploma-text h3 {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 6px;
+}
+
+.network-diploma-text p {
+  font-size: 14.5px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.network-diploma-text strong {
+  color: var(--text-dark);
+}
+
+.network-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.network-card-tilt {
+  height: 100%;
+}
+
+.network-card {
+  height: 100%;
+  padding: 34px 28px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 18px 50px rgba(245, 43, 138, 0.08);
+  display: flex;
+  flex-direction: column;
+  transition: all 0.35s var(--ease-spring);
+}
+
+.network-card:hover {
+  border-color: var(--pink);
+  box-shadow: 0 26px 70px rgba(245, 43, 138, 0.16);
+}
+
+.network-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.network-card-header .service-tag-pill {
+  margin-bottom: 0;
+}
+
+.network-card h3 {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 18px;
+  line-height: 1.3;
+}
+
+.network-skills-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.network-skill-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  background: var(--pink-pale);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.network-skill-pill svg {
+  color: var(--pink);
+  flex-shrink: 0;
+}
+
+.network-timeline-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.network-timeline-item {
+  position: relative;
+  padding-left: 16px;
+  border-left: 2px solid rgba(245, 43, 138, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.network-timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--pink);
+  box-shadow: 0 0 0 3px var(--pink-soft);
+}
+
+.network-period {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--pink);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.network-role {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.4;
+}
+
+.network-company {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.network-realisations-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.network-realisation-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--pink-pale);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-dark);
+  line-height: 1.5;
+}
+
+.network-real-icon {
+  color: var(--pink);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* =========================================================
+   RECRUTEMENT SECTION
+   ========================================================= */
+.recrutement-section {
+  background: linear-gradient(160deg, #ffffff 0%, #fff4f9 100%);
+  padding: 90px 7%;
+}
+
+.recrutement-card {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 52px 44px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1.5px solid rgba(245, 43, 138, 0.24);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+}
+
+.recrutement-header h2 {
+  font-size: clamp(30px, 3.8vw, 46px);
+  line-height: 1.12;
+  letter-spacing: -1.2px;
+  color: var(--text-dark);
+  margin: 8px 0 18px;
+}
+
+.recrutement-lead {
+  max-width: 680px;
+  margin: 0 auto 22px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.recrutement-meta-strip {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-bottom: 32px;
+}
+
+.recrutement-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.recrutement-meta-item svg {
+  color: var(--pink);
+}
+
+.recrutement-meta-link:hover {
+  color: var(--pink);
+  text-decoration: underline;
+}
+
+.recrutement-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.recrutement-linkedin-btn {
+  background: #0a66c2;
+  color: #ffffff;
+  border: 1.5px solid #0a66c2;
+  box-shadow: 0 10px 28px rgba(10, 102, 194, 0.28);
+}
+
+.recrutement-linkedin-btn:hover {
+  background: #084d93;
+  border-color: #084d93;
+  transform: translateY(-3px);
+  box-shadow: 0 14px 34px rgba(10, 102, 194, 0.38);
+}
+
+/* =========================================================
+   CONTACT DIRECT INFO & FOOTER CONTACT LINKS
+   ========================================================= */
+.contact-direct-info {
+  margin-top: 22px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.contact-direct-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-dark);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.25s ease;
+}
+
+.contact-direct-pill svg {
+  color: var(--pink);
+  flex-shrink: 0;
+}
+
+a.contact-direct-pill:hover {
+  border-color: var(--pink);
+  color: var(--pink);
+  transform: translateY(-2px);
+}
+
+.footer-name {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin: 0;
+}
+
+.footer-contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.footer-contact-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--pink-pale);
+  border: 1px solid var(--border);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-dark);
+  transition: all 0.25s ease;
+}
+
+.footer-contact-pill svg {
+  color: var(--pink);
+}
+
+.footer-contact-pill:hover {
+  border-color: var(--pink);
+  color: var(--pink);
+  transform: translateY(-2px);
+}
+
+.footer-cv-pill {
+  background: white;
+}
+
+/* =========================================================
    FLOATING ACTION BUTTONS (PROGRESS & WHATSAPP)
    ========================================================= */
 /* 1. Scroll To Top with Circle Progress */
@@ -3380,6 +3786,10 @@ video {
     max-width: 640px;
   }
 
+  .hero-professional-titles {
+    justify-content: center;
+  }
+
   .hero-dynamic-subtitle {
     justify-content: center;
   }
@@ -3412,6 +3822,7 @@ video {
   }
 
   .services-grid,
+  .network-grid,
   .why-grid,
   .process-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -3427,20 +3838,9 @@ video {
   }
 }
 
-/* Mobile Devices (<= 768px) */
-@media (max-width: 768px) {
-  .section {
-    padding: 85px 20px;
-  }
-
-  /* Navbar Mobile */
-  .navbar {
-    top: 12px;
-    width: calc(100% - 24px);
-    padding: 8px 12px 8px 16px;
-  }
-
-  .nav-contact {
+/* Navbar Drawer for Tablet & Mobile (<= 1120px) */
+@media (max-width: 1120px) {
+  .nav-cta-group {
     display: none;
   }
 
@@ -3489,10 +3889,30 @@ video {
     display: none;
   }
 
-  .mobile-contact-btn {
-    display: block;
+  .mobile-recrutement-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
     width: 100%;
     margin-top: 8px;
+    padding: 13px 14px;
+    background: var(--pink-pale);
+    border: 1.5px solid rgba(245, 43, 138, 0.35);
+    color: var(--pink);
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: var(--radius-sm);
+    text-align: center;
+  }
+
+  .mobile-contact-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: 6px;
     padding: 14px;
     background: linear-gradient(135deg, var(--pink), var(--pink-bright));
     color: white;
@@ -3501,6 +3921,20 @@ video {
     border-radius: var(--radius-sm);
     text-align: center;
     box-shadow: 0 8px 20px rgba(245, 43, 138, 0.3);
+  }
+}
+
+/* Mobile Devices (<= 768px) */
+@media (max-width: 768px) {
+  .section {
+    padding: 85px 20px;
+  }
+
+  /* Navbar Mobile */
+  .navbar {
+    top: 12px;
+    width: calc(100% - 24px);
+    padding: 8px 12px 8px 16px;
   }
 
   /* Hero Mobile */
@@ -3802,11 +4236,32 @@ video {
 
   /* Grids Mobile */
   .services-grid,
+  .network-grid,
   .projects-grid,
   .why-grid,
   .process-grid {
     grid-template-columns: 1fr;
     gap: 18px;
+  }
+
+  .network-diploma-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+    gap: 14px;
+  }
+
+  .recrutement-card {
+    padding: 34px 20px;
+  }
+
+  .recrutement-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .recrutement-actions .button {
+    width: 100%;
   }
 
   .skills-layout {
@@ -4096,10 +4551,10 @@ video {
 }
 
 .stamp-text {
-  font-size: 10.5px;
+  font-size: 9.5px;
   font-weight: 800;
   fill: var(--text);
-  letter-spacing: 2px;
+  letter-spacing: 1.5px;
 }
 
 .stamp-center-icon {

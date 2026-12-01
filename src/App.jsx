@@ -25,7 +25,22 @@ import {
   Film,
   ShoppingBag,
   Building2,
+  Briefcase,
+  Download,
+  Mail,
+  MapPin,
+  Server,
+  ShieldCheck,
+  Award,
+  Wrench,
 } from "lucide-react";
+
+const PROFILE_EMAIL = "hacinasawadogo@gmail.com";
+const PROFILE_CITY = "Ouagadougou, Burkina Faso";
+const CV_PDF_PATH = "/CV_SAWADOGO_Hacina_Djamilatou.pdf";
+const CV_PDF_FILENAME = "CV_SAWADOGO_Hacina_Djamilatou.pdf";
+const LINKEDIN_URL =
+  "https://www.linkedin.com/in/hacina-sawadogo-908692338?utm_source=share_via&utm_content=profile&utm_medium=member_android";
 
 // ==========================================
 // CONFIGURATION : MES ENTREPRISES & PLATEFORMES
@@ -34,7 +49,7 @@ const SOCIAL_PLATFORMS = [
   {
     name: "Facebook",
     url: "https://www.facebook.com/share/1JNKNcD5sC/",
-    ariaLabel: "Page Facebook officielle de Hacina Sawadogo",
+    ariaLabel: "Page Facebook officielle de SAWADOGO Hacina Djamilatou",
     brandColor: "#1877F2",
     icon: (
       <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
@@ -45,7 +60,7 @@ const SOCIAL_PLATFORMS = [
   {
     name: "TikTok",
     url: "https://www.tiktok.com/@hacina.sawadogo?_r=1&_t=ZN-9BqGsEAd47i",
-    ariaLabel: "Compte TikTok officiel de Hacina Sawadogo",
+    ariaLabel: "Compte TikTok officiel de SAWADOGO Hacina Djamilatou",
     brandColor: "#010101",
     icon: (
       <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
@@ -56,7 +71,7 @@ const SOCIAL_PLATFORMS = [
   {
     name: "YouTube",
     url: "https://youtube.com/@hacinasawadogo?si=OQ3bxCC0VNNcuQCx",
-    ariaLabel: "Chaîne YouTube officielle de Hacina Sawadogo",
+    ariaLabel: "Chaîne YouTube officielle de SAWADOGO Hacina Djamilatou",
     brandColor: "#FF0000",
     icon: (
       <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
@@ -66,8 +81,8 @@ const SOCIAL_PLATFORMS = [
   },
   {
     name: "LinkedIn",
-    url: "https://www.linkedin.com/in/hacina-sawadogo-908692338?utm_source=share_via&utm_content=profile&utm_medium=member_android",
-    ariaLabel: "Profil LinkedIn officiel de Hacina Sawadogo",
+    url: LINKEDIN_URL,
+    ariaLabel: "Profil LinkedIn officiel de SAWADOGO Hacina Djamilatou",
     brandColor: "#0A66C2",
     icon: (
       <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
@@ -78,7 +93,7 @@ const SOCIAL_PLATFORMS = [
   {
     name: "Instagram",
     url: "https://www.instagram.com/hacinadjamilatousawadogo?avpt=Y3RwcXN1NjJwajh2",
-    ariaLabel: "Compte Instagram officiel de Hacina Sawadogo",
+    ariaLabel: "Compte Instagram officiel de SAWADOGO Hacina Djamilatou",
     brandColor: "#E1306C",
     icon: (
       <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
@@ -243,12 +258,57 @@ const projects = [
   },
 ];
 
+const networkSkills = [
+  "Câblage réseau",
+  "Configuration d'un firewall Fortigate",
+  "Windows Server",
+  "Administration Linux",
+  "Sécurité des réseaux et systèmes",
+  "Adressage IPv4",
+  "Formation FIPA sur l'IPv6",
+  "Téléphonie PBX",
+  "Réseaux mobiles",
+];
+
+const networkExperiences = [
+  {
+    period: "Juin – Juillet 2026",
+    role: "Stage en Réseaux et Systèmes Informatiques",
+    company: "Telecel Faso",
+  },
+  {
+    period: "Août – Septembre 2025",
+    role: "Stage en Télécommunication",
+    company: "Sky Net",
+  },
+  {
+    period: "Août – Septembre 2024",
+    role: "Stage en Réseaux et maintenance informatique",
+    company: "BEGOTECH",
+  },
+];
+
+const networkRealisations = [
+  "Câblage d'un réseau dans un hôpital",
+  "Configuration d'un firewall Fortigate",
+  "Installation de caméras de surveillance à domicile",
+];
+
 const tools = [
   "React",
+  "TypeScript",
   "JavaScript (ES6+)",
   "HTML5 / CSS3",
+  "Tailwind CSS",
+  "Node.js",
+  "Zustand",
+  "TanStack Query",
   "PHP",
+  "SQL",
+  "Vite",
   "Photoshop",
+  "Illustrator",
+  "Canva",
   "CapCut",
   "ChatGPT",
   "Claude AI",
@@ -256,7 +316,7 @@ const tools = [
 ];
 
 const stats = [
-  { end: 100, suffix: "%", label: "Satisfaction & écoute", desc: "Un accompagnement humain et sur-mesure" },
+  { end: 3, suffix: "", label: "Stages en réseaux et télécoms", desc: "Telecel Faso, Sky Net et BEGOTECH" },
   { end: 15, suffix: "+", label: "Vidéos réalisées", desc: "Vidéos publicitaires, avatars et séries IA" },
   { end: 9, suffix: "h", label: "Formation intensive", desc: "3 jours x 3h pour maîtriser l'IA de A à Z" },
   { end: 100, suffix: "%", label: "Créativité & Innovation", desc: "Le meilleur de l'informatique et de l'IA" },
@@ -436,7 +496,11 @@ function App() {
 
       {/* ================= NAVBAR ================= */}
       <header className={`navbar ${scrolled ? "scrolled" : ""}`}>
-        <a href="#accueil" className="logo" aria-label="Accueil Hacina">
+        <a
+          href="#accueil"
+          className="logo"
+          aria-label="Accueil — SAWADOGO Hacina Djamilatou"
+        >
           H<span>.</span>
         </a>
 
@@ -499,6 +563,19 @@ function App() {
 
           <button
             type="button"
+            className="mobile-recrutement-btn"
+            onClick={() => {
+              document.getElementById("recrutement")?.scrollIntoView({
+                behavior: "smooth",
+              });
+              setMenuOpen(false);
+            }}
+          >
+            <Briefcase size={16} aria-hidden="true" /> Mon CV pour les recruteurs
+          </button>
+
+          <button
+            type="button"
             className="mobile-contact-btn"
             onClick={() => {
               document.getElementById("contact")?.scrollIntoView({
@@ -507,22 +584,38 @@ function App() {
               setMenuOpen(false);
             }}
           >
-            <MessageSquare size={16} /> Me contacter
+            <MessageSquare size={16} aria-hidden="true" /> Me contacter
           </button>
         </nav>
 
-        <button
-          type="button"
-          className="nav-contact"
-          onClick={() => {
-            document.getElementById("contact")?.scrollIntoView({
-              behavior: "smooth",
-            });
-            setMenuOpen(false);
-          }}
-        >
-          Me contacter ✦
-        </button>
+        <div className="nav-cta-group">
+          <button
+            type="button"
+            className="nav-recrutement"
+            onClick={() => {
+              document.getElementById("recrutement")?.scrollIntoView({
+                behavior: "smooth",
+              });
+              setMenuOpen(false);
+            }}
+          >
+            <Briefcase size={14} aria-hidden="true" />
+            <span>Mon CV pour les recruteurs</span>
+          </button>
+
+          <button
+            type="button"
+            className="nav-contact"
+            onClick={() => {
+              document.getElementById("contact")?.scrollIntoView({
+                behavior: "smooth",
+              });
+              setMenuOpen(false);
+            }}
+          >
+            Me contacter ✦
+          </button>
+        </div>
 
         {/* Animated Hamburger Button */}
         <button
@@ -584,17 +677,21 @@ function App() {
               </div>
 
               <h1 className="hero-main-title">
-                Hacina <span className="gradient-name">Sawadogo</span>
+                <span className="gradient-name">SAWADOGO</span> Hacina
                 <span className="hero-third-name"> Djamilatou</span>
               </h1>
 
               {/* Titres professionnels demandés */}
               <div className="hero-professional-titles" aria-label="Titres professionnels">
-                <span className="pro-title">Ingénieure en informatique</span>
-                <span className="pro-title-sep">|</span>
+                <span className="pro-title">
+                  Ingénieure des travaux en Réseaux et Systèmes Informatiques
+                </span>
+                <span className="pro-title-sep" aria-hidden="true">|</span>
                 <span className="pro-title">Développeuse web</span>
-                <span className="pro-title-sep">|</span>
+                <span className="pro-title-sep" aria-hidden="true">|</span>
                 <span className="pro-title">Créatrice de vidéos IA</span>
+                <span className="pro-title-sep" aria-hidden="true">|</span>
+                <span className="pro-title">Formatrice</span>
               </div>
 
               <div className="hero-dynamic-subtitle">
@@ -704,7 +801,7 @@ function App() {
             <div className="photo-frame">
               <img
                 src="/images/hacina.jpeg"
-                alt="Hacina Sawadogo Djamilatou - Ingénieure en informatique & Formatrice IA"
+                alt="SAWADOGO Hacina Djamilatou - Ingénieure des travaux en Réseaux et Systèmes Informatiques & Formatrice IA"
                 className="hero-photo-img"
               />
               <div className="photo-shine-sweep"></div>
@@ -860,7 +957,7 @@ function App() {
               <div className="about-photo-wrapper">
                 <img
                   src="/images/hacina.jpeg"
-                  alt="Hacina Sawadogo"
+                  alt="SAWADOGO Hacina Djamilatou"
                   className="about-photo"
                 />
               </div>
@@ -873,7 +970,7 @@ function App() {
 
             <div className="about-content reveal-on-scroll">
               <p className="large-text">
-                Je suis <strong>Hacina Djamilatou Sawadogo</strong>, ingénieure des
+                Je suis <strong>SAWADOGO Hacina Djamilatou</strong>, ingénieure des
                 travaux en Réseaux et Systèmes Informatiques, développeuse web et
                 formatrice en IA freelance.
               </p>
@@ -978,10 +1075,116 @@ function App() {
           </div>
         </section>
 
+        {/* ================= RÉSEAUX & SYSTÈMES ================= */}
+        <section id="reseaux-systemes" className="section network-section">
+          <div className="section-heading center reveal-on-scroll">
+            <span>04 — RÉSEAUX & SYSTÈMES</span>
+            <h2>
+              Ingénierie Réseaux
+              <br />
+              <em>
+                <TypewriterText
+                  words={[
+                    "& Systèmes Informatiques.",
+                    "& Sécurité des infrastructures.",
+                    "& Télécommunications.",
+                  ]}
+                  delay={500}
+                />
+              </em>
+            </h2>
+            <p>
+              Ingénieure des travaux en Réseaux et Systèmes Informatiques — Diplôme
+              obtenu le <strong>13/08/2026</strong> à l'Institut Supérieur de
+              Technologie (<strong>IST Ouaga 2000</strong>), {PROFILE_CITY}.
+            </p>
+          </div>
+
+          <div className="network-diploma-banner reveal-on-scroll">
+            <div className="network-diploma-icon" aria-hidden="true">
+              <Award size={26} strokeWidth={2} />
+            </div>
+            <div className="network-diploma-text">
+              <h3>
+                Diplôme d'Ingénieure des travaux en Réseaux et Systèmes
+                Informatiques
+              </h3>
+              <p>
+                Obtenu le <strong>13/08/2026</strong> à l'<strong>IST Ouaga 2000</strong>{" "}
+                • Certifiée par la formation <strong>FIPA (FASO IP Academy)</strong> sur
+                l'IPv6 : déploiement, dépannage et administration des réseaux IPv6.
+              </p>
+            </div>
+          </div>
+
+          <div className="network-grid">
+            <TiltCard className="network-card-tilt reveal-on-scroll">
+              <article className="network-card">
+                <div className="network-card-header">
+                  <div className="service-icon-box" aria-hidden="true">
+                    <Server size={24} strokeWidth={1.9} />
+                  </div>
+                  <span className="service-tag-pill">Savoir-faire technique</span>
+                </div>
+                <h3>Compétences Réseaux &amp; Systèmes</h3>
+                <ul className="network-skills-list">
+                  {networkSkills.map((skill) => (
+                    <li key={skill} className="network-skill-pill">
+                      <Check size={14} aria-hidden="true" />
+                      <span>{skill}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            </TiltCard>
+
+            <TiltCard className="network-card-tilt reveal-on-scroll">
+              <article className="network-card">
+                <div className="network-card-header">
+                  <div className="service-icon-box" aria-hidden="true">
+                    <Briefcase size={24} strokeWidth={1.9} />
+                  </div>
+                  <span className="service-tag-pill">3 stages effectués</span>
+                </div>
+                <h3>Expériences en entreprise</h3>
+                <ul className="network-timeline-list">
+                  {networkExperiences.map((exp) => (
+                    <li key={exp.company + exp.period} className="network-timeline-item">
+                      <span className="network-period">{exp.period}</span>
+                      <strong className="network-role">{exp.role}</strong>
+                      <span className="network-company">{exp.company}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            </TiltCard>
+
+            <TiltCard className="network-card-tilt reveal-on-scroll">
+              <article className="network-card">
+                <div className="network-card-header">
+                  <div className="service-icon-box" aria-hidden="true">
+                    <ShieldCheck size={24} strokeWidth={1.9} />
+                  </div>
+                  <span className="service-tag-pill">Interventions terrain</span>
+                </div>
+                <h3>Réalisations Réseaux &amp; Sécurité</h3>
+                <ul className="network-realisations-list">
+                  {networkRealisations.map((item) => (
+                    <li key={item} className="network-realisation-item">
+                      <Wrench size={16} className="network-real-icon" aria-hidden="true" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            </TiltCard>
+          </div>
+        </section>
+
         {/* ================= REALISATIONS ================= */}
         <section id="realisations" className="section projects-section">
           <div className="section-heading reveal-on-scroll">
-            <span>04 — MES RÉALISATIONS</span>
+            <span>05 — MES RÉALISATIONS</span>
             <h2>
               Quelques réalisations
               <br />
@@ -1097,7 +1300,7 @@ function App() {
         <section className="section skills-section">
           <div className="skills-layout">
             <div className="section-heading reveal-on-scroll">
-              <span>05 — COMPÉTENCES & OUTILS</span>
+              <span>06 — COMPÉTENCES &amp; OUTILS</span>
               <h2>
                 Mon écosystème
                 <br />
@@ -1134,7 +1337,7 @@ function App() {
         {/* ================= WHY ME ================= */}
         <section className="section why-section">
           <div className="section-heading center reveal-on-scroll">
-            <span>06 — POURQUOI ME FAIRE CONFIANCE ?</span>
+            <span>07 — POURQUOI ME FAIRE CONFIANCE ?</span>
             <h2>
               Une démarche
               <br />
@@ -1161,7 +1364,7 @@ function App() {
               {
                 num: "02",
                 title: "Expertise IA & Code",
-                text: "Une double compétence rare : la rigueur d'ingénieure en informatique alliée aux dernières avancées de l'IA générative.",
+                text: "Une double compétence rare : la rigueur d'ingénieure des travaux en Réseaux et Systèmes Informatiques alliée aux dernières avancées de l'IA générative.",
               },
               {
                 num: "03",
@@ -1188,7 +1391,7 @@ function App() {
         {/* ================= PROCESS ================= */}
         <section id="processus" className="section process-section">
           <div className="section-heading center reveal-on-scroll">
-            <span>07 — LE PROCESSUS DE COLLABORATION</span>
+            <span>08 — LE PROCESSUS DE COLLABORATION</span>
             <h2>
               De l'idée initiale
               <br />
@@ -1244,7 +1447,7 @@ function App() {
           <div className="cta-glow anim-pulse-glow"></div>
 
           <div className="section-heading center">
-            <span>08 — CONFIGUREZ VOTRE PROJET</span>
+            <span>09 — CONFIGUREZ VOTRE PROJET</span>
             <h2>
               Donnez vie
               <br />
@@ -1357,7 +1560,7 @@ function App() {
             <div className="formation-decoration anim-float-slow">✦</div>
 
             <div className="formation-inner">
-              <span className="small-label">09 — FORMATIONS PRATIQUES</span>
+              <span className="small-label">10 — FORMATIONS PRATIQUES</span>
 
               <h2>
                 Apprenez à créer
@@ -1427,7 +1630,7 @@ function App() {
         {/* ================= FAQ ================= */}
         <section id="faq" className="section faq-section">
           <div className="section-heading center reveal-on-scroll">
-            <span>10 — FOIRE AUX QUESTIONS</span>
+            <span>11 — FOIRE AUX QUESTIONS</span>
             <h2>
               Questions
               <br />
@@ -1475,6 +1678,75 @@ function App() {
           </div>
         </section>
 
+        {/* ================= RECRUTEMENT ================= */}
+        <section id="recrutement" className="section recrutement-section">
+          <div className="recrutement-card reveal-on-scroll">
+            <div className="recrutement-header">
+              <span className="section-label">12 — RECRUTEMENT &amp; OPPORTUNITÉS</span>
+              <h2>Disponible pour un emploi ou un stage rémunéré</h2>
+              <p className="recrutement-lead">
+                Je recherche un poste ou un stage rémunéré en développement
+                web/mobile ou en réseaux et systèmes informatiques, et je reste
+                disponible pour des missions freelance.
+              </p>
+              <div className="recrutement-meta-strip">
+                <span className="recrutement-meta-item">
+                  <MapPin size={15} aria-hidden="true" />
+                  <span>{PROFILE_CITY}</span>
+                </span>
+                <a
+                  href={`mailto:${PROFILE_EMAIL}`}
+                  className="recrutement-meta-item recrutement-meta-link"
+                >
+                  <Mail size={15} aria-hidden="true" />
+                  <span>{PROFILE_EMAIL}</span>
+                </a>
+              </div>
+            </div>
+
+            <div className="recrutement-actions">
+              <a
+                href={CV_PDF_PATH}
+                download={CV_PDF_FILENAME}
+                className="button primary button-shimmer"
+              >
+                <Download size={17} aria-hidden="true" />
+                <span>Télécharger mon CV (PDF)</span>
+              </a>
+
+              <a
+                href={`mailto:${PROFILE_EMAIL}?subject=${encodeURIComponent(
+                  "Candidature : SAWADOGO Hacina Djamilatou"
+                )}`}
+                className="button outline"
+              >
+                <Mail size={17} aria-hidden="true" />
+                <span>M'écrire par e-mail</span>
+              </a>
+
+              <a
+                href={LINKEDIN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="button recrutement-linkedin-btn"
+                aria-label="Profil LinkedIn officiel de SAWADOGO Hacina Djamilatou"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="17"
+                  height="17"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                </svg>
+                <span>Profil LinkedIn</span>
+                <ExternalLink size={15} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </section>
+
         {/* ================= CONTACT ================= */}
         <section id="contact" className="contact-section">
           <div className="contact-container reveal-on-scroll">
@@ -1494,8 +1766,22 @@ function App() {
                 </em>
               </h2>
               <p>
-                Remplissez simplement ce court formulaire pour échanger sur WhatsApp, ou découvrez mes entreprises et plateformes ci-dessous.
+                Remplissez simplement ce court formulaire pour échanger sur WhatsApp, écrivez-moi par e-mail ou découvrez mes entreprises et plateformes ci-dessous.
               </p>
+
+              <div className="contact-direct-info">
+                <a
+                  href={`mailto:${PROFILE_EMAIL}`}
+                  className="contact-direct-pill"
+                >
+                  <Mail size={16} aria-hidden="true" />
+                  <span>{PROFILE_EMAIL}</span>
+                </a>
+                <span className="contact-direct-pill contact-city-pill">
+                  <MapPin size={16} aria-hidden="true" />
+                  <span>{PROFILE_CITY}</span>
+                </span>
+              </div>
             </div>
 
             {/* Mes Entreprises Numériques */}
@@ -1617,10 +1903,26 @@ function App() {
           <div className="footer-logo">
             H<span>.</span>
           </div>
+          <p className="footer-name">SAWADOGO Hacina Djamilatou</p>
           <p className="footer-tagline">
-            Ingénieure en informatique & Formatrice en IA — Allier la rigueur du
-            code à la magie de l'intelligence artificielle.
+            Ingénieure des travaux en Réseaux et Systèmes Informatiques,
+            Développeuse web &amp; Formatrice en IA — {PROFILE_CITY}.
           </p>
+
+          <div className="footer-contact-links">
+            <a href={`mailto:${PROFILE_EMAIL}`} className="footer-contact-pill">
+              <Mail size={15} aria-hidden="true" />
+              <span>{PROFILE_EMAIL}</span>
+            </a>
+            <a
+              href={CV_PDF_PATH}
+              download={CV_PDF_FILENAME}
+              className="footer-contact-pill footer-cv-pill"
+            >
+              <Download size={15} aria-hidden="true" />
+              <span>Télécharger mon CV (PDF)</span>
+            </a>
+          </div>
 
           {/* Footer Digital Ventures */}
           <div className="footer-ventures-strip">
@@ -1673,7 +1975,10 @@ function App() {
         </div>
 
         <div className="footer-bottom">
-          <p>© {new Date().getFullYear()} Hacina Sawadogo. Tous droits réservés.</p>
+          <p>
+            © {new Date().getFullYear()} SAWADOGO Hacina Djamilatou. Tous droits
+            réservés.
+          </p>
           <a href="#accueil" className="footer-back-top">
             Retour en haut ↑
           </a>

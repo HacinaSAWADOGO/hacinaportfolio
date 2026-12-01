@@ -1,7 +1,10 @@
 export default function RotatingBadge() {
   return (
-    <div className="rotating-stamp-badge" title="Hacina Sawadogo — Ingénieure & Formatrice IA">
-      <svg viewBox="0 0 160 160" className="rotating-stamp-svg">
+    <div
+      className="rotating-stamp-badge"
+      title="SAWADOGO Hacina Djamilatou — Ingénieure des travaux en Réseaux et Systèmes Informatiques"
+    >
+      <svg viewBox="0 0 160 160" className="rotating-stamp-svg" aria-hidden="true">
         <defs>
           <path
             id="stampCirclePath"
@@ -11,11 +14,11 @@ export default function RotatingBadge() {
         </defs>
         <text className="stamp-text">
           <textPath href="#stampCirclePath" xlinkHref="#stampCirclePath" startOffset="0%">
-            ✦ HACINA SAWADOGO ✦ INGENIEURE & IA DIGITAL
+            ✦ SAWADOGO HACINA DJAMILATOU ✦ RESEAUX &amp; IA
           </textPath>
         </text>
       </svg>
-      <div className="stamp-center-icon">
+      <div className="stamp-center-icon" aria-hidden="true">
         <span>✦</span>
       </div>
     </div>
