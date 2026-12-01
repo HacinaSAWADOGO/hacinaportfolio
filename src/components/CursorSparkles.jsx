@@ -6,8 +6,12 @@ export default function CursorSparkles() {
   const canvasRef = useRef(null);
 
   useEffect(() => {
-    // Only enable on desktop devices with hover capability
-    if (typeof window === "undefined" || window.matchMedia("(hover: none)").matches) {
+    // Only enable on desktop devices with hover capability and fine pointer
+    if (
+      typeof window === "undefined" ||
+      window.matchMedia("(hover: none)").matches ||
+      window.matchMedia("(pointer: coarse)").matches
+    ) {
       return;
     }
 
